@@ -1,0 +1,29 @@
+# API version for core Kubernetes storage objects.
+apiVersion: v1
+
+# A PersistentVolume provides storage to the cluster.
+kind: PersistentVolume
+
+# Identifying data for this cluster-scoped volume.
+metadata:
+  name: static-pv
+
+spec:
+  # Amount of storage this volume provides.
+  capacity:
+    storage: 100Mi
+
+  # Can be mounted read-write by a single node at a time.
+  accessModes:
+    - ReadWriteOnce
+
+  # Keep the volume when its claim is deleted.
+  persistentVolumeReclaimPolicy: Retain
+
+  # Match only claims that request this storage class.
+  storageClassName: manual
+
+  # Use a directory on the node as the backing storage.
+  hostPath:
+    path: /mnt/static-data
+    type: DirectoryOrCreate
