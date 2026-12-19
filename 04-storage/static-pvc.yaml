@@ -1,0 +1,22 @@
+# API version for core objects such as PersistentVolumeClaims.
+apiVersion: v1
+
+# A PersistentVolumeClaim requests storage from the cluster.
+kind: PersistentVolumeClaim
+
+# Identifying data for this claim.
+metadata:
+  name: static-pvc
+
+spec:
+  # Can be mounted read-write by a single node at a time.
+  accessModes:
+    - ReadWriteOnce
+
+  # Match a PV with the same storage class name.
+  storageClassName: manual
+
+  # Request 50 MiB of storage.
+  resources:
+    requests:
+      storage: 50Mi
